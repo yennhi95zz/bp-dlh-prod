@@ -1,0 +1,15 @@
+{
+  "theme": "neutral",
+  "fontFamily": "Arial, sans-serif",
+  "themeVariables": {
+    "fontSize": "20px"
+  },
+  "er": {
+    "fontSize": 20,
+    "minEntityWidth": 200,
+    "minEntityHeight": 65,
+    "entityPadding": 18,
+    "nodeSpacing": 65,
+    "rankSpacing": 90
+  }
+}

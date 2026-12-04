@@ -1,0 +1,25 @@
+erDiagram
+  direction LR
+  COMPANY ||--o{ COMPANY_HISTORY : accepted_states
+  COMPANY ||--o{ COMPANY_LOCATION_HISTORY : has
+  COMPANY ||--o{ COMPANY_ROLE_HISTORY : classified_as
+  COMPANY ||--o{ ORGANIZATION_ROLE_HISTORY : appoints
+  PERSON ||--o{ PERSON_HISTORY : accepted_states
+  PERSON ||--o{ ORGANIZATION_ROLE_HISTORY : holds
+  COMPANY ||--o{ GAME_CREDIT : credited
+  GAME ||--o{ GAME_HISTORY : accepted_states
+  GAME ||--o{ GAME_CREDIT : credits
+  GAME ||--o{ GAME_RELEASE : released_as
+  GAME_RELEASE ||--o{ GAME_RELEASE_HISTORY : states
+  EVENT_SERIES ||--o{ EVENT_EDITION : editions
+  EVENT_EDITION ||--o{ EVENT_EDITION_HISTORY : accepted_states
+  EVENT_EDITION ||--o{ EVENT_PARTICIPATION : has
+  COMPANY o|--o{ EVENT_PARTICIPATION : company_context
+  PERSON o|--o{ EVENT_PARTICIPATION : person_context
+  EVENT_EDITION ||--o{ SESSION : schedules
+  SESSION ||--o{ SESSION_SPEAKER : lists
+  PERSON ||--o{ SESSION_SPEAKER : speaks
+  COMPANY ||--o{ COMPANY_RELATIONSHIP_HISTORY : from_company
+  COMPANY ||--o{ COMPANY_RELATIONSHIP_HISTORY : to_company
+  METRIC_DEFINITION ||--o{ METRIC_OBSERVATION : defines
+  EVENT_EDITION o|--o{ METRIC_OBSERVATION : event_scope

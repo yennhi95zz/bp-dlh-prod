@@ -10,19 +10,44 @@ Stable identity keys and version keys have different jobs. Relationships referen
 
 ## Domain ERD
 
+The same model is shown in four smaller views so labels stay readable. Shared entities connect the views; splitting the diagrams does not change the schema or relationships.
+
+**For zooming:** download the [full vector PDF](diagrams/domain-erd.pdf) and open it in a PDF viewer. The [SVG](diagrams/domain-erd.svg) also stays sharp when enlarged. The [editable Mermaid source](diagrams/domain-erd.mmd) contains the complete diagram.
+
+Cardinality: one parent can have zero or many child records. Each child requires one parent unless its parent end is marked optional. An event participation record may identify a company, a person, or both; at least one is required.
+
+### Organizations and people
+
 ~~~mermaid
 erDiagram
+  direction LR
   COMPANY ||--o{ COMPANY_HISTORY : accepted_states
   COMPANY ||--o{ COMPANY_LOCATION_HISTORY : has
   COMPANY ||--o{ COMPANY_ROLE_HISTORY : classified_as
   COMPANY ||--o{ ORGANIZATION_ROLE_HISTORY : appoints
   PERSON ||--o{ PERSON_HISTORY : accepted_states
   PERSON ||--o{ ORGANIZATION_ROLE_HISTORY : holds
+  COMPANY ||--o{ COMPANY_RELATIONSHIP_HISTORY : from_company
+  COMPANY ||--o{ COMPANY_RELATIONSHIP_HISTORY : to_company
+~~~
+
+### Games and releases
+
+~~~mermaid
+erDiagram
+  direction TB
   COMPANY ||--o{ GAME_CREDIT : credited
   GAME ||--o{ GAME_HISTORY : accepted_states
   GAME ||--o{ GAME_CREDIT : credits
   GAME ||--o{ GAME_RELEASE : released_as
   GAME_RELEASE ||--o{ GAME_RELEASE_HISTORY : states
+~~~
+
+### Events and participation
+
+~~~mermaid
+erDiagram
+  direction TB
   EVENT_SERIES ||--o{ EVENT_EDITION : editions
   EVENT_EDITION ||--o{ EVENT_EDITION_HISTORY : accepted_states
   EVENT_EDITION ||--o{ EVENT_PARTICIPATION : has
@@ -31,8 +56,13 @@ erDiagram
   EVENT_EDITION ||--o{ SESSION : schedules
   SESSION ||--o{ SESSION_SPEAKER : lists
   PERSON ||--o{ SESSION_SPEAKER : speaks
-  COMPANY ||--o{ COMPANY_RELATIONSHIP_HISTORY : from_company
-  COMPANY ||--o{ COMPANY_RELATIONSHIP_HISTORY : to_company
+~~~
+
+### Industry metrics
+
+~~~mermaid
+erDiagram
+  direction TB
   METRIC_DEFINITION ||--o{ METRIC_OBSERVATION : defines
   EVENT_EDITION o|--o{ METRIC_OBSERVATION : event_scope
 ~~~
